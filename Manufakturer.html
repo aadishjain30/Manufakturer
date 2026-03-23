@@ -1,0 +1,172 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww17720\viewh10520\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>FactoryDirect - Factory to Home</title>\
+    <style>\
+        * \{ margin: 0; padding: 0; box-sizing: border-box; \}\
+        body \{ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; \}\
+        header \{ background: linear-gradient(135deg, #FF6B35, #F7931E); color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); \}\
+        nav \{ max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; \}\
+        .logo \{ font-size: 1.8rem; font-weight: bold; \}\
+        .cart \{ position: relative; cursor: pointer; font-size: 1.2rem; \}\
+        .cart-count \{ position: absolute; top: -8px; right: -8px; background: #FF4757; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; \}\
+        .hero \{ background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('hero-bg.jpg'); /* INSERT HERO IMAGE HERE */ background-size: cover; background-position: center; color: white; text-align: center; padding: 180px 20px 120px; \}\
+        .tagline \{ font-size: 3.5rem; font-weight: bold; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); \}\
+        .subtitle \{ font-size: 1.4rem; margin-bottom: 2rem; \}\
+        .btn \{ background: #FF6B35; color: white; padding: 12px 30px; border: none; border-radius: 25px; font-size: 1.1rem; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.3s; \}\
+        .btn:hover \{ transform: translateY(-2px); \}\
+        section \{ padding: 80px 20px; max-width: 1200px; margin: 0 auto; \}\
+        #featured \{ background: #f8f9fa; \}\
+        .products-grid \{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; \}\
+        .product-card \{ background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; \}\
+        .product-card:hover \{ transform: translateY(-10px); \}\
+        .product-img \{ width: 100%; height: 220px; object-fit: cover; background: #eee; /* REPLACE WITH ACTUAL IMAGES */ \}\
+        .product-info \{ padding: 1.5rem; \}\
+        .verified-badge \{ background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; margin-bottom: 0.5rem; display: inline-block; \}\
+        .product-title \{ font-size: 1.3rem; margin-bottom: 0.5rem; \}\
+        .price \{ font-size: 1.5rem; font-weight: bold; color: #FF6B35; margin-bottom: 1rem; \}\
+        #cart-modal \{ display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; \}\
+        .cart-content \{ position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; \}\
+        .close \{ float: right; font-size: 2rem; cursor: pointer; color: #999; \}\
+        footer \{ background: #333; color: white; text-align: center; padding: 2rem; \}\
+        @media (max-width: 768px) \{ .tagline \{ font-size: 2.5rem; \} nav \{ flex-direction: column; gap: 1rem; \} \}\
+    </style>\
+</head>\
+<body>\
+    <header>\
+        <nav>\
+            <div class="logo">\uc0\u55356 \u57325  FactoryDirect</div>\
+            <div class="cart" onclick="toggleCart()">\
+                \uc0\u55357 \u57042  Cart <span class="cart-count" id="cartCount">0</span>\
+            </div>\
+        </nav>\
+    </header>\
+\
+    <section class="hero">\
+        <h1 class="tagline">Factory to Home</h1>\
+        <p class="subtitle">Direct from verified manufacturers. No middlemen. Best prices guaranteed.</p>\
+        <a href="#featured" class="btn">Shop Now</a>\
+    </section>\
+\
+    <section id="featured">\
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #333;">Featured Products</h2>\
+        <p style="text-align: center; color: #666; margin-bottom: 3rem;">From verified factories across India</p>\
+        \
+        <!-- PRODUCT 1 - INSERT YOUR IMAGE -->\
+        <div class="product-card">\
+            <img class="product-img" src="product1.jpg" alt="Cotton T-Shirts" onerror="this.src='https://via.placeholder.com/300x220/FF6B35/FFFFFF?text=Product+1'">\
+            <div class="product-info">\
+                <span class="verified-badge">\uc0\u9989  Verified Factory</span>\
+                <h3 class="product-title">Organic Cotton T-Shirts</h3>\
+                <div class="price">\uc0\u8377 299</div>\
+                <button class="btn" onclick="addToCart('Organic Cotton T-Shirts', 299)">Add to Cart</button>\
+            </div>\
+        </div>\
+\
+        <!-- PRODUCT 2 - INSERT YOUR IMAGE -->\
+        <div class="product-card">\
+            <img class="product-img" src="product2.jpg" alt="Handmade Pottery" onerror="this.src='https://via.placeholder.com/300x220/28a745/FFFFFF?text=Product+2'">\
+            <div class="product-info">\
+                <span class="verified-badge">\uc0\u9989  Verified Factory</span>\
+                <h3 class="product-title">Handmade Pottery Set</h3>\
+                <div class="price">\uc0\u8377 899</div>\
+                <button class="btn" onclick="addToCart('Handmade Pottery Set', 899)">Add to Cart</button>\
+            </div>\
+        </div>\
+\
+        <!-- PRODUCT 3 - INSERT YOUR IMAGE -->\
+        <div class="product-card">\
+            <img class="product-img" src="product3.jpg" alt="Steel Kitchenware" onerror="this.src='https://via.placeholder.com/300x220/F7931E/FFFFFF?text=Product+3'">\
+            <div class="product-info">\
+                <span class="verified-badge">\uc0\u9989  Verified Factory</span>\
+                <h3 class="product-title">Stainless Steel Cookware</h3>\
+                <div class="price">\uc0\u8377 1,499</div>\
+                <button class="btn" onclick="addToCart('Stainless Steel Cookware', 1499)">Add to Cart</button>\
+            </div>\
+        </div>\
+\
+        <!-- ADD MORE PRODUCTS HERE - Copy product-card div and change details -->\
+    </section>\
+\
+    <!-- SHOPPING CART MODAL -->\
+    <div id="cart-modal">\
+        <div class="cart-content">\
+            <span class="close" onclick="toggleCart()">&times;</span>\
+            <h2>Your Cart</h2>\
+            <div id="cart-items"></div>\
+            <div style="margin-top: 2rem; font-weight: bold; font-size: 1.3rem;">Total: \uc0\u8377 <span id="cart-total">0</span></div>\
+            <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="checkout()">Proceed to Checkout</button>\
+        </div>\
+    </div>\
+\
+    <footer>\
+        <p>\uc0\u55356 \u57325  FactoryDirect - Direct from verified manufacturers to your home | \'a9 2026</p>\
+    </footer>\
+\
+    <script>\
+        let cart = [];\
+        \
+        function addToCart(name, price) \{\
+            cart.push(\{name, price\});\
+            updateCartCount();\
+            alert($\{name\} added to cart!);\
+        \}\
+        \
+        function updateCartCount() \{\
+            document.getElementById('cartCount').textContent = cart.length;\
+        \}\
+        \
+        function toggleCart() \{\
+            const modal = document.getElementById('cart-modal');\
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';\
+            if (modal.style.display === 'block') updateCartDisplay();\
+        \}\
+        \
+        function updateCartDisplay() \{\
+            const itemsDiv = document.getElementById('cart-items');\
+            const totalSpan = document.getElementById('cart-total');\
+            \
+            if (cart.length === 0) \{\
+                itemsDiv.innerHTML = '<p>Your cart is empty</p>';\
+                totalSpan.textContent = '0';\
+                return;\
+            \}\
+            \
+            let html = '';\
+            let total = 0;\
+            cart.forEach((item, index) => \{\
+                html += `<div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">\
+                    <span>$\{item.name\}</span>\
+                    <span>\uc0\u8377 $\{item.price\}</span>\
+                </div>`;\
+                total += item.price;\
+            \});\
+            \
+            itemsDiv.innerHTML = html;\
+            totalSpan.textContent = total;\
+        \}\
+        \
+        function checkout() \{\
+            alert('Redirecting to payment... (Implement Stripe/PayU integration here)');\
+            cart = [];\
+            updateCartCount();\
+            toggleCart();\
+        \}\
+        \
+        // Close modal when clicking outside\
+        window.onclick = function(event) \{\
+            const modal = document.getElementById('cart-modal');\
+            if (event.target === modal) toggleCart();\
+        \}\
+    </script>\
+</body>\
+</html>}
